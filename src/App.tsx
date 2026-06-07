@@ -63,7 +63,7 @@ export default function App() {
       <main className="app">
         <header className="masthead">
         <h1>picocartart</h1>
-        <p className="tagline">.bmp cover art converter</p>
+        <p className="tagline">.bmp cover art converter for picolauncher</p>
       </header>
         <Uploader onImage={loadImage} />
       </main>
@@ -74,7 +74,7 @@ export default function App() {
     <main className="app">
       <header className="masthead">
         <h1>picocartart</h1>
-        <p className="tagline">.bmp cover art converter</p>
+        <p className="tagline">.bmp cover art converter for picolauncher</p>
       </header>
       <Editor
         image={image}
