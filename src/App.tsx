@@ -8,15 +8,17 @@ import { cropToImageData } from './lib/cropToImageData';
 import { quantize } from './lib/quantize';
 import { compose } from './lib/compose';
 import { encodeBmp } from './lib/bmpEncoder';
+import type { RGB } from './lib/bmpEncoder';
 import './index.css';
 
 export default function App() {
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [area, setArea] = useState<Area | null>(null);
   const [dither, setDither] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
-  const result = useMemo(() => {
+  const result = useMemo<
+    { composed: Uint8Array; palette: RGB[] } | { error: string } | null
+  >(() => {
     if (!image || !area) return null;
     try {
       const cropped = cropToImageData(image, area);
@@ -25,21 +27,26 @@ export default function App() {
       return { composed, palette };
     } catch (e) {
       console.error(e);
-      setError('Failed to process the image.');
-      return null;
+      return { error: 'Failed to process the image.' };
     }
   }, [image, area, dither]);
 
+  const output = result && 'composed' in result ? result : null;
+  const error = result && 'error' in result ? result.error : null;
+
   function download() {
-    if (!result) return;
-    const bytes = encodeBmp(result.composed, result.palette);
+    if (!output) return;
+    const bytes = encodeBmp(output.composed, output.palette);
     const blob = new Blob([bytes.buffer as ArrayBuffer], { type: 'image/bmp' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'cover.bmp';
+    a.style.display = 'none';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   if (!image) {
@@ -48,7 +55,6 @@ export default function App() {
         <h1>picocartart cover converter</h1>
         <Uploader
           onImage={(img) => {
-            setError(null);
             setImage(img);
             setArea(null);
           }}
@@ -74,9 +80,7 @@ export default function App() {
     <main className="app">
       <h1>picocartart cover converter</h1>
       {error && <p className="error">{error}</p>}
-      {result && (
-        <Preview indices={result.composed} palette={result.palette} />
-      )}
+      {output && <Preview indices={output.composed} palette={output.palette} />}
       <Controls
         dither={dither}
         onDitherChange={setDither}

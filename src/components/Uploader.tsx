@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 interface Props {
   onImage: (img: HTMLImageElement) => void;
@@ -8,7 +8,6 @@ const ACCEPTED = ['image/png', 'image/jpeg'];
 
 export function Uploader({ onImage }: Props) {
   const [error, setError] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   function handleFile(file: File | undefined) {
     if (!file) return;
@@ -31,17 +30,17 @@ export function Uploader({ onImage }: Props) {
   }
 
   return (
-    <div
+    <label
+      htmlFor="uploader-input"
       className="uploader"
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
         e.preventDefault();
         handleFile(e.dataTransfer.files[0]);
       }}
-      onClick={() => inputRef.current?.click()}
     >
       <input
-        ref={inputRef}
+        id="uploader-input"
         type="file"
         accept="image/png,image/jpeg"
         hidden
@@ -49,6 +48,6 @@ export function Uploader({ onImage }: Props) {
       />
       <p>Drop a PNG or JPG here, or click to choose</p>
       {error && <p className="error">{error}</p>}
-    </div>
+    </label>
   );
 }

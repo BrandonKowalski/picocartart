@@ -42,8 +42,8 @@ export function CropStage({ image, onConfirm, onCancel }: Props) {
             onChange={(e) => setZoom(Number(e.target.value))}
           />
         </label>
-        <button onClick={onCancel}>Back</button>
-        <button disabled={!area} onClick={() => area && onConfirm(area)}>
+        <button type="button" onClick={onCancel}>Back</button>
+        <button type="button" disabled={!area} onClick={() => area && onConfirm(area)}>
           Confirm crop
         </button>
       </div>
