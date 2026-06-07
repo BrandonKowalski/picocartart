@@ -53,6 +53,8 @@ export function quantize(
     const g = outArr[i * 4 + 1];
     const b = outArr[i * 4 + 2];
     const key = (r << 16) | (g << 8) | b;
+    // Invariant: applyPaletteSync only ever writes colors from `builtPalette`,
+    // so every key is present. The `?? 0` is an unreachable safety net (black).
     indices[i] = colorToIndex.get(key) ?? 0;
   }
 

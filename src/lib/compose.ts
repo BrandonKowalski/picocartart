@@ -10,11 +10,9 @@ export function compose(
 ): Uint8Array {
   const out = new Uint8Array(dstW * srcH); // zero-filled => index 0 padding
   for (let y = 0; y < srcH; y++) {
-    const srcRow = y * srcW;
-    const dstRow = y * dstW;
-    for (let x = 0; x < srcW; x++) {
-      out[dstRow + x] = indices[srcRow + x];
-    }
+    // Copy one source row into the top-left of the destination row; the
+    // remaining dstW - srcW columns stay 0 (black padding).
+    out.set(indices.subarray(y * srcW, y * srcW + srcW), y * dstW);
   }
   return out;
 }
