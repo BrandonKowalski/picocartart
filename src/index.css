@@ -42,23 +42,103 @@ h1 {
   border-color: #888;
 }
 
-.crop-stage {
-  width: 100%;
+.editor {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.crop-container {
+.stage-wrap {
   position: relative;
-  width: 100%;
-  height: 360px;
   background: #000;
-  border-radius: 8px;
+  border: 1px solid #444;
+  touch-action: none;
+  user-select: none;
+}
+
+.stage-clip {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
 }
 
-.crop-controls,
+.stage-img {
+  position: absolute;
+  image-rendering: auto;
+  cursor: move;
+}
+
+.pad-strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #000,
+      #000 6px,
+      #151515 6px,
+      #151515 12px
+    );
+  pointer-events: none;
+}
+
+.usable-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 60, 60, 0.9);
+  pointer-events: none;
+}
+
+.handle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 2px;
+  pointer-events: auto;
+}
+
+.handle-n,
+.handle-s { cursor: ns-resize; }
+.handle-e,
+.handle-w { cursor: ew-resize; }
+.handle-nw,
+.handle-se { cursor: nwse-resize; }
+.handle-ne,
+.handle-sw { cursor: nesw-resize; }
+
+.editor-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.preview-label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
 .controls {
   display: flex;
   align-items: center;

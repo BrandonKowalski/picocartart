@@ -21,7 +21,7 @@ export function Controls({
         />
         Dithering
       </label>
-      <button type="button" onClick={onBack}>Back to crop</button>
+      <button type="button" onClick={onBack}>New image</button>
       <button type="button" onClick={onDownload}>Download .bmp</button>
     </div>
   );
