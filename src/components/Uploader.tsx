@@ -16,17 +16,18 @@ export function Uploader({ onImage }: Props) {
       return;
     }
     setError(null);
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      onImage(img);
+    // Read as a data URL so the resulting image.src stays valid for as long as
+    // the image lives (react-easy-crop re-fetches image.src, so a revoked blob
+    // URL would break the cropper in Safari / after GC).
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => onImage(img);
+      img.onerror = () => setError('Could not decode that image.');
+      img.src = reader.result as string;
     };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      setError('Could not decode that image.');
-    };
-    img.src = url;
+    reader.onerror = () => setError('Could not read that file.');
+    reader.readAsDataURL(file);
   }
 
   return (
