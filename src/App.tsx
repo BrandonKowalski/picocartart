@@ -61,7 +61,10 @@ export default function App() {
   if (!image || !placement) {
     return (
       <main className="app">
-        <h1>picocartart cover converter</h1>
+        <header className="masthead">
+        <h1>picocartart</h1>
+        <p className="tagline">.bmp cover art converter</p>
+      </header>
         <Uploader onImage={loadImage} />
       </main>
     );
@@ -69,7 +72,10 @@ export default function App() {
 
   return (
     <main className="app">
-      <h1>picocartart cover converter</h1>
+      <header className="masthead">
+        <h1>picocartart</h1>
+        <p className="tagline">.bmp cover art converter</p>
+      </header>
       <Editor
         image={image}
         placement={placement}
